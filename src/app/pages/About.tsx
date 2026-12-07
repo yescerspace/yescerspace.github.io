@@ -18,6 +18,9 @@ const aboutSidebarHeadingClass =
 const aboutSidebarItemClass =
   "text-[0.8125rem] leading-[1.2] text-muted-foreground sm:text-[0.875rem]";
 
+/** Temporarily hide Proficiencies / Skills (all locales). */
+const SHOW_ABOUT_SKILL_LISTS = false;
+
 function AboutBulletSection({
   title,
   items,
@@ -64,7 +67,9 @@ export function About() {
     >
       <div
         className={cn(
-          "grid gap-y-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-12 xl:gap-x-20",
+          "grid gap-y-6",
+          SHOW_ABOUT_SKILL_LISTS &&
+            "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-12 xl:gap-x-20",
           aboutBioTextClass,
         )}
       >
@@ -74,15 +79,17 @@ export function About() {
           ))}
         </div>
 
-        <aside
-          className={`space-y-10 lg:col-start-2 lg:row-start-1 lg:self-start lg:pl-16 xl:pl-24 2xl:pl-32 ${aboutSidebarHeadingClass}`}
-        >
-          <AboutBulletSection
-            title={a.proficienciesTitle}
-            items={a.proficiencies}
-          />
-          <AboutBulletSection title={a.skillsTitle} items={a.skills} />
-        </aside>
+        {SHOW_ABOUT_SKILL_LISTS ? (
+          <aside
+            className={`space-y-10 lg:col-start-2 lg:row-start-1 lg:self-start lg:pl-16 xl:pl-24 2xl:pl-32 ${aboutSidebarHeadingClass}`}
+          >
+            <AboutBulletSection
+              title={a.proficienciesTitle}
+              items={a.proficiencies}
+            />
+            <AboutBulletSection title={a.skillsTitle} items={a.skills} />
+          </aside>
+        ) : null}
       </div>
     </motion.div>
   );
